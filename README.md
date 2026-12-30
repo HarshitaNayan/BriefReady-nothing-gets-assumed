@@ -67,13 +67,6 @@ uvicorn main:app --reload
 
 5. Open `http://127.0.0.1:8000` in your browser.
 
-## Environment Variables
-
-| Variable | Description |
-|---|---|
-| `GEMINI_API_KEY` | Your Google Gemini API key |
-| `GEMINI_MODEL` | Gemini model used for analysis |
-
 ## Purpose
 
 BriefReady aims to reduce misunderstandings, prevent scope confusion and help teams establish project expectations before committing to development.
