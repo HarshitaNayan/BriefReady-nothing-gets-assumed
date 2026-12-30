@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f1">
+  <title>BriefReady — Make the brief clear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div><div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="BriefReady home">
+        <span class="brand-mark">b<span>.</span></span>
+        <span>briefready</span>
+      </a>
+      <div class="topbar-right"><span>CLARITY BEFORE COMMITMENT</span></div>
+    </header>
+
+    <main id="top">
+      <section class="hero" id="hero">
+        <div class="eyebrow"><span class="eyebrow-line"></span> THE PROJECT CLARITY WORKSPACE</div>
+        <h1>Good work starts<br>with a <em>clear brief.</em></h1>
+        <p class="hero-copy">Turn vague client requests into decisions, useful questions and a project brief everyone can agree on.</p>
+      </section>
+
+      <section class="workspace screen active" id="startScreen" aria-labelledby="requestHeading">
+        <div class="section-topline">
+          <div><span class="step-label">01 / START HERE</span><h2 id="requestHeading">What did your client ask for?</h2></div>
+          <span class="input-limit">UP TO 5,000 CHARACTERS</span>
+        </div>
+        <div class="request-panel">
+          <label for="request">PASTE THE CLIENT REQUEST</label>
+          <textarea id="request" rows="7" maxlength="5000" placeholder="I need a modern website for my bakery, with a menu page, ASAP..."></textarea>
+          <div class="request-footer">
+            <p class="privacy-note"><span class="lock-icon">⌑</span> This text is sent to Google’s Gemini API. Don’t paste private information.</p>
+            <button id="reviewButton" class="primary-button" type="button"><span>Review request</span><span class="button-arrow">↗</span></button>
+          </div>
+        </div>
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="results" class="results" hidden>
+        <div class="results-heading"><div><span class="step-label">02 / YOUR ANALYSIS</span><h2>Let’s get specific.</h2></div><span class="results-tag">REQUEST REVIEW</span></div>
+
+        <section class="result-section wizard-screen" data-step="1">
+          <div class="section-heading"><span class="section-index">01</span><div><h3>Original request</h3><p>Start with the words your client actually used.</p></div></div>
+          <blockquote id="original"></blockquote>
+        </section>
+
+        <section class="result-section wizard-screen" data-step="2">
+
+          <div class="section-heading"><span class="section-index">02</span><div><h3>Points to review</h3><p>Check what is clear, unclear or still missing.</p></div></div>
+          <div id="points" class="cards-grid"></div>
+        </section>
+
+        <section class="result-section wizard-screen" data-step="3">
+          <div class="section-heading questions-heading"><span class="section-index">03</span><div><h3>Questions for your client</h3><p>Resolve the gaps before work begins.</p></div><span id="progress" class="progress-pill"></span></div>
+          <div id="questions" class="questions-list"></div>
+          <div class="section-actions"><span class="action-hint">Ready to send to your client?</span><button id="copyQuestions" class="secondary-button" type="button">Copy questions <span>↗</span></button></div>
+        </section>
+
+        <section class="result-section brief-section wizard-screen" data-step="4">
+          <div class="section-heading"><span class="section-index">04</span><div><h3>Your project brief</h3><p>Build an editable summary from confirmed details.</p></div></div>
+          <div class="brief-toolbar"><span class="document-label"><span class="doc-icon">▤</span> WORKING DOCUMENT</span><button id="makeBrief" class="secondary-button" type="button">Generate brief <span>↗</span></button></div>
+          <p class="edit-note">You can edit this document. Generating it again will replace your edits.</p>
+          <textarea id="brief" rows="18" aria-label="Editable project brief" placeholder="Your project brief will appear here..."></textarea>
+          <div class="brief-bottom"><span class="edit-note">Review the details before sharing.</span><button id="copyBrief" class="primary-button" type="button"><span>Copy project brief</span><span class="button-arrow">↗</span></button></div>
+        </section>
+        <div class="wizard-controls">
+          <button id="backStep" class="secondary-button" type="button" disabled>← Back</button>
+          <div class="step-dots" aria-label="Progress"><span></span><span></span><span></span><span></span></div>
+          <button id="nextStep" class="primary-button" type="button"><span>Continue</span><span class="button-arrow">→</span></button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer"><span>briefready<span class="footer-dot">.</span></span><span>LESS GUESSWORK. BETTER WORK.</span></footer>
+  </div>
+  <div id="pageBurn" aria-hidden="true"></div>
+  <script src="script.js"></script>
+</body>
+</html>
