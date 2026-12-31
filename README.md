@@ -74,3 +74,7 @@ BriefReady aims to reduce misunderstandings, prevent scope confusion and help te
 ---
 
 **Built with Python, FastAPI, HTML, CSS, JavaScript and Gemini.**
+
+
+**Live Demo** 
+https://briefready-nothing-gets-assumed.onrender.com/
